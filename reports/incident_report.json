@@ -1,0 +1,291 @@
+{
+  "summary": {
+    "events": 355,
+    "failed": 166,
+    "success": 28,
+    "highest": "CRITICAL",
+    "by_severity": {
+      "CRITICAL": 1,
+      "HIGH": 9,
+      "MEDIUM": 4,
+      "LOW": 0
+    },
+    "files": [
+      "auth.log",
+      "access.log"
+    ],
+    "lines": 408,
+    "ignored": 52,
+    "malformed": 1
+  },
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "category": "Account compromise",
+      "ip": "203.0.113.99",
+      "title": "Successful login as 'deploy' after 25 failures",
+      "detail": "Login at Dec 03 02:44:51 followed repeated failures from the same IP",
+      "count": 25,
+      "mitre": "T1078 Valid Accounts",
+      "id": "IR-001"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Brute force",
+      "ip": "203.0.113.45",
+      "title": "60 failed logins (threshold 5)",
+      "detail": "8 account(s) targeted, mostly 'root' (34x); Dec 02 03:10:00 to Dec 02 03:11:57; 60 attempt(s) during off-hours",
+      "count": 60,
+      "mitre": "T1110.001 Password Guessing",
+      "id": "IR-002"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Brute force",
+      "ip": "198.51.100.23",
+      "title": "40 failed logins (threshold 5)",
+      "detail": "1 account(s) targeted, mostly '(unknown)' (40x); Dec 02 01:20:00 to Dec 02 01:21:36; 40 attempt(s) during off-hours",
+      "count": 40,
+      "mitre": "T1110.001 Password Guessing",
+      "id": "IR-003"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Rapid attempts",
+      "ip": "203.0.113.45",
+      "title": "32 failed attempts within 60s",
+      "detail": "Machine-speed login attempts - typical of automated tools",
+      "count": 32,
+      "mitre": "T1110 Brute Force",
+      "id": "IR-004"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Rapid attempts",
+      "ip": "198.51.100.23",
+      "title": "26 failed attempts within 60s",
+      "detail": "Machine-speed login attempts - typical of automated tools",
+      "count": 26,
+      "mitre": "T1110 Brute Force",
+      "id": "IR-005"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Brute force",
+      "ip": "203.0.113.99",
+      "title": "25 failed logins (threshold 5)",
+      "detail": "1 account(s) targeted, mostly 'deploy' (25x); Dec 03 02:30:00 to Dec 03 02:44:02; 25 attempt(s) during off-hours",
+      "count": 25,
+      "mitre": "T1110.001 Password Guessing",
+      "id": "IR-006"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Attack signature",
+      "ip": "203.0.113.200",
+      "title": "Web attack signatures: Attack tool user-agent, Cross-site scripting, Path traversal, SQL injection, Sensitive file probe",
+      "detail": "Attack tool user-agent x6; SQL injection x3; Path traversal x2; Sensitive file probe x1; Cross-site scripting x1",
+      "count": 13,
+      "mitre": "T1190 Exploit Public-Facing App / T1595 Active Scanning",
+      "id": "IR-007"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Password spraying",
+      "ip": "198.51.100.77",
+      "title": "12 different usernames tried",
+      "detail": "Examples: admin, ftp, git, guest, jenkins, mysql",
+      "count": 12,
+      "mitre": "T1110.003 Password Spraying",
+      "id": "IR-008"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Attack signature",
+      "ip": "203.0.113.201",
+      "title": "Web attack signatures: Attack tool user-agent, Sensitive file probe",
+      "detail": "Sensitive file probe x5; Attack tool user-agent x5",
+      "count": 10,
+      "mitre": "T1190 Exploit Public-Facing App / T1595 Active Scanning",
+      "id": "IR-009"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Password spraying",
+      "ip": "203.0.113.45",
+      "title": "8 different usernames tried",
+      "detail": "Examples: admin, git, oracle, postgres, root, test",
+      "count": 8,
+      "mitre": "T1110.003 Password Spraying",
+      "id": "IR-010"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Brute force",
+      "ip": "198.51.100.77",
+      "title": "18 failed logins (threshold 5)",
+      "detail": "12 account(s) targeted, mostly 'admin' (2x); Dec 02 14:00:00 to Dec 02 14:24:56; 0 attempt(s) during off-hours",
+      "count": 18,
+      "mitre": "T1110.001 Password Guessing",
+      "id": "IR-011"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Brute force",
+      "ip": "192.0.2.150",
+      "title": "12 failed logins (threshold 5)",
+      "detail": "1 account(s) targeted, mostly 'admin' (12x); Dec 02 19:05:00 to Dec 02 19:08:40; 0 attempt(s) during off-hours",
+      "count": 12,
+      "mitre": "T1110.001 Password Guessing",
+      "id": "IR-012"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Off-hours login",
+      "ip": "10.0.0.15",
+      "title": "Login as 'alice' during off-hours (22:00-06:00)",
+      "detail": "At Dec 03 23:40",
+      "count": 1,
+      "mitre": "T1078 Valid Accounts",
+      "id": "IR-013"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Off-hours login",
+      "ip": "203.0.113.99",
+      "title": "Login as 'deploy' during off-hours (22:00-06:00)",
+      "detail": "At Dec 03 02:44",
+      "count": 1,
+      "mitre": "T1078 Valid Accounts",
+      "id": "IR-014"
+    }
+  ],
+  "ips": [
+    {
+      "ip": "203.0.113.45",
+      "failed": 60,
+      "success": 0,
+      "distinct_users": 8,
+      "burst": 32,
+      "classification": "BRUTE-FORCE",
+      "max_severity": "HIGH"
+    },
+    {
+      "ip": "198.51.100.23",
+      "failed": 40,
+      "success": 0,
+      "distinct_users": 1,
+      "burst": 26,
+      "classification": "BRUTE-FORCE",
+      "max_severity": "HIGH"
+    },
+    {
+      "ip": "203.0.113.99",
+      "failed": 25,
+      "success": 1,
+      "distinct_users": 1,
+      "burst": 2,
+      "classification": "BRUTE-FORCE",
+      "max_severity": "CRITICAL"
+    },
+    {
+      "ip": "198.51.100.77",
+      "failed": 18,
+      "success": 0,
+      "distinct_users": 12,
+      "burst": 1,
+      "classification": "BRUTE-FORCE",
+      "max_severity": "HIGH"
+    },
+    {
+      "ip": "192.0.2.150",
+      "failed": 12,
+      "success": 0,
+      "distinct_users": 1,
+      "burst": 4,
+      "classification": "BRUTE-FORCE",
+      "max_severity": "MEDIUM"
+    },
+    {
+      "ip": "192.0.2.88",
+      "failed": 4,
+      "success": 0,
+      "distinct_users": 1,
+      "burst": 1,
+      "classification": "ROUTINE",
+      "max_severity": ""
+    },
+    {
+      "ip": "10.0.0.23",
+      "failed": 3,
+      "success": 10,
+      "distinct_users": 2,
+      "burst": 2,
+      "classification": "ROUTINE",
+      "max_severity": ""
+    },
+    {
+      "ip": "10.0.0.31",
+      "failed": 3,
+      "success": 9,
+      "distinct_users": 1,
+      "burst": 3,
+      "classification": "ROUTINE",
+      "max_severity": ""
+    },
+    {
+      "ip": "10.0.0.15",
+      "failed": 1,
+      "success": 8,
+      "distinct_users": 1,
+      "burst": 1,
+      "classification": "ROUTINE",
+      "max_severity": "MEDIUM"
+    },
+    {
+      "ip": "192.0.2.12",
+      "failed": 0,
+      "success": 0,
+      "distinct_users": 0,
+      "burst": 0,
+      "classification": "",
+      "max_severity": ""
+    },
+    {
+      "ip": "192.0.2.10",
+      "failed": 0,
+      "success": 0,
+      "distinct_users": 0,
+      "burst": 0,
+      "classification": "",
+      "max_severity": ""
+    },
+    {
+      "ip": "192.0.2.11",
+      "failed": 0,
+      "success": 0,
+      "distinct_users": 0,
+      "burst": 0,
+      "classification": "",
+      "max_severity": ""
+    },
+    {
+      "ip": "203.0.113.200",
+      "failed": 0,
+      "success": 0,
+      "distinct_users": 0,
+      "burst": 0,
+      "classification": "",
+      "max_severity": "HIGH"
+    },
+    {
+      "ip": "203.0.113.201",
+      "failed": 0,
+      "success": 0,
+      "distinct_users": 0,
+      "burst": 0,
+      "classification": "",
+      "max_severity": "HIGH"
+    }
+  ]
+}

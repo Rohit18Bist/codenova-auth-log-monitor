@@ -1,0 +1,57 @@
+$ python3 generate_sample_logs.py
+wrote samples/auth.log
+wrote samples/access.log
+
+$ python3 logmonitor.py analyze --auth samples/auth.log --access samples/access.log --year 2026 --out reports/incident_report.md
+========================================================================
+ SECURITY INCIDENT SUMMARY  (logmonitor 1.0.0)
+========================================================================
+ Events analysed : 355   Failed logins: 166   Successful logins: 28
+ Source IPs      : 14   Brute-force suspects: 5   Routine: 4
+ Findings        : CRITICAL=1  HIGH=9  MEDIUM=4  LOW=0
+ Highest severity: CRITICAL
+
+INCIDENTS
+ID      Severity  Source IP      Category            Finding                                                   
+------  --------  -------------  ------------------  ----------------------------------------------------------
+IR-001  CRITICAL  203.0.113.99   Account compromise  Successful login as 'deploy' after 25 failures            
+IR-002  HIGH      203.0.113.45   Brute force         60 failed logins (threshold 5)                            
+IR-003  HIGH      198.51.100.23  Brute force         40 failed logins (threshold 5)                            
+IR-004  HIGH      203.0.113.45   Rapid attempts      32 failed attempts within 60s                             
+IR-005  HIGH      198.51.100.23  Rapid attempts      26 failed attempts within 60s                             
+IR-006  HIGH      203.0.113.99   Brute force         25 failed logins (threshold 5)                            
+IR-007  HIGH      203.0.113.200  Attack signature    Web attack signatures: Attack tool user-agent, Cross-si...
+IR-008  HIGH      198.51.100.77  Password spraying   12 different usernames tried                              
+IR-009  HIGH      203.0.113.201  Attack signature    Web attack signatures: Attack tool user-agent, Sensitiv...
+IR-010  HIGH      203.0.113.45   Password spraying   8 different usernames tried                               
+IR-011  MEDIUM    198.51.100.77  Brute force         18 failed logins (threshold 5)                            
+IR-012  MEDIUM    192.0.2.150    Brute force         12 failed logins (threshold 5)                            
+IR-013  MEDIUM    10.0.0.15      Off-hours login     Login as 'alice' outside 22:00-06:00                      
+IR-014  MEDIUM    203.0.113.99   Off-hours login     Login as 'deploy' outside 22:00-06:00                     
+
+FAILED LOGINS PER IP  (brute-force threshold = 5)
+Source IP      Failed  Users  Burst/60s  Off-hrs  Class        Severity
+-------------  ------  -----  ---------  -------  -----------  --------
+203.0.113.45   60      8      32         60       BRUTE-FORCE  HIGH    
+198.51.100.23  40      1      26         40       BRUTE-FORCE  HIGH    
+203.0.113.99   25      1      2          25       BRUTE-FORCE  CRITICAL
+198.51.100.77  18      12     1          0        BRUTE-FORCE  HIGH    
+192.0.2.150    12      1      4          0        BRUTE-FORCE  MEDIUM  
+192.0.2.88     4       1      1          0        ROUTINE      none    
+10.0.0.23      3       1      2          0        ROUTINE      none    
+10.0.0.31      3       1      3          0        ROUTINE      none    
+10.0.0.15      1       1      1          0        ROUTINE      MEDIUM  
+
+Report written to reports/incident_report.md
+(exit code: 1)
+
+$ python3 logmonitor.py analyze --auth samples/auth.log --threshold 3 --quiet --out reports/strict.txt --format txt  # stricter threshold
+
+Report written to /tmp/strict.txt
+(exit code: 1)
+
+$ python3 -m unittest discover -s tests
+----------------------------------------------------------------------
+Ran 37 tests in 0.022s
+
+OK
