@@ -156,7 +156,7 @@ codenova-auth-log-monitor/
 
 | | |
 |---|---|
-| ![Generate logs](screenshots/01-generate-logs.png) | ![Console summary](screenshots/02-console-summary.png) |
+| ![Generate logs](screenshots/01-sample-logs.png) | ![Console summary](screenshots/02-console-summary.png) |
 | ![Incident report](screenshots/03-incident-report.png) | ![Tests](screenshots/04-tests.png) |
 
 ## ⚠️ Limitations & ethical use
